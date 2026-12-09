@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">{{ t('client.profile_title') }}</h1>
+<section class="card">
+  <dl class="kv">
+    <dt>{{ t('auth.full_name') }}</dt><dd>{{ user.full_name }}</dd>
+    <dt>{{ t('auth.email') }}</dt><dd>{{ user.email }}</dd>
+    <dt>{{ t('auth.organization') }}</dt><dd>{{ user.organization or '—' }}</dd>
+    <dt>{{ t('lang.switch') }}</dt><dd><a href="/lang/en?next=/client/profile">English</a> · <a href="/lang/ar?next=/client/profile">العربية</a></dd>
+  </dl>
+</section>
+{% endblock %}

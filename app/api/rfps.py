@@ -10,6 +10,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.core.config import PricingConfig, Settings, get_pricing_config, get_settings
 from app.schemas.scope import ScopeResult
 from app.schemas.scoping import HoursRange, ScopeRequest, ScopeResponse, SimilarProject
+from app.schemas.scoping import TermsRequest
+from app.services.extraction import TermsOutcome, extract_terms
 from app.services.llm import GeminiClient, LLMClient, LLMError
 from app.services.projects import PastProject, calibration_factor, load_projects
 from app.services.quality import analyze, clean_scope
@@ -128,3 +130,22 @@ def scope_endpoint(
 
     extra = [f"Needed {outcome.attempts} attempts to get a valid scope."] if outcome.attempts > 1 else []
     return respond(outcome.scope, "gemini", extra + outcome.notes)
+
+
+@router.post("/terms")
+def terms_endpoint(
+    req: TermsRequest,
+    settings: Annotated[Settings, Depends(get_settings)],
+    llm: Annotated[LLMClient | None, Depends(get_llm)],
+) -> TermsOutcome:
+    """Find the client's budget, tender type, payment terms and validity. Every result needs a person to confirm it."""
+    try:
+        text = req.text if req.text is not None else load_rfp(req.rfp_id or "", settings.data_dir)
+    except RfpNotFound:
+        raise HTTPException(status_code=404, detail=f"RFP '{req.rfp_id}' not found")
+    try:
+        return extract_terms(text, llm)
+    except (LLMError, ValueError):
+        outcome = extract_terms(text, None)
+        outcome.warnings.append("The model could not be used, so simple rules were used instead.")
+        return outcome

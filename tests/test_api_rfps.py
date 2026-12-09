@@ -2,11 +2,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api.rfps import get_llm, get_retriever
+from app.core.config import get_pricing_config
 from app.main import app
 from app.services.llm import LLMError
 from app.services.projects import load_projects
 from app.services.retrieval import KeywordRetriever, RetrieverBundle
-from tests.conftest import DATA
+from tests.conftest import DATA, golden_config
 from tests.fakes import FakeLLM
 
 client = TestClient(app)
@@ -16,6 +17,7 @@ GOOD = (DATA / "cache" / "scope_rfp_1.json").read_text(encoding="utf-8")
 @pytest.fixture(autouse=True)
 def reset_overrides():
     """Every test uses the keyword retriever, so no model is downloaded."""
+    app.dependency_overrides[get_pricing_config] = golden_config
     app.dependency_overrides[get_retriever] = lambda: RetrieverBundle(
         KeywordRetriever(load_projects(DATA / "past_projects.json"))
     )

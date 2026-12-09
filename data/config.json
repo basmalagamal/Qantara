@@ -1,65 +1,42 @@
 {
-  "_note": "Assumptions for a hackathon demo. Confirm every value before presenting. None are market facts.",
-  "usd_egp": {
-    "value": 55,
-    "as_of": "VERIFY ON THE CBE PAGE BEFORE THE DEMO",
-    "source": "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates"
-  },
+  "_note": "Scenario Pack v1. Every value is a benchmark (see assumptions.json for its label and source) or a knob you can change. None of it is a fact about your agency. Check the exchange rate on the CBE page before presenting.",
+  "usd_egp": {"value": 55.75, "as_of": "2026-10-26", "source": "Egypt Independent, CBE-reported close. Replace with today's rate from https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates"},
+  "confidence_gate": 0.70,
   "pricing": {
     "default_price_usd": 36000,
     "labour_and_tools_base_egp": 800000,
-    "default_payroll_increase": 0.1,
+    "default_payroll_increase": 0.10,
     "overhead_pct_of_revenue": 0.15,
     "target_margin": 0.35,
-    "retention_pool_share": 0.3,
+    "retention_pool_share": 0.30,
     "engineers": 4,
     "duration_months": 4,
     "hours_per_engineer_week": 40
   },
-  "confidence_gate": 0.7,
-  "export_it": {
-    "status": "NOT COUNTED IN MARGIN. Re-check tier rates and regional bonus rule on the ITIDA Export-IT page before presenting.",
-    "tier_rates_seen_on_itida_page": {
-      "micro": 0.3,
-      "small": 0.15,
-      "medium_growth": 0.1
-    },
-    "regional_bonus_seen": 0.1,
-    "regional_bonus_additive_or_relative": "UNCONFIRMED"
-  },
-  "radar": {
-    "promotion_weeks_threshold": 8,
-    "salary_bands_egp_assumed": {
-      "junior": [
-        10000,
-        22000
-      ],
-      "mid": [
-        18000,
-        42000
-      ],
-      "senior": [
-        35000,
-        70000
-      ]
-    },
-    "salary_bands_note": "Taken from the team proposal and unsourced. Treat as assumptions."
-  },
   "rate_card": {
     "confirmed": false,
-    "note": "PLACEHOLDER assumptions. Pay levels come from the unsourced salary bands in the team proposal. Replace with your agency's real figures, then set confirmed to true.",
-    "monthly_gross_egp": {
-      "junior": 16000,
-      "mid": 30000,
-      "senior": 52000
-    },
-    "team_mix": {
-      "junior": 0.3,
-      "mid": 0.5,
-      "senior": 0.2
-    },
-    "employer_load": 1.2,
-    "billable_hours_per_month": 120,
+    "note": "Pay is scenario B (the proposal's bands, unsourced, higher than public data so margins are conservative). Scenario A from Payscale: junior 8500, mid 12000, senior 17000.",
+    "monthly_gross_egp": {"junior": 16000, "mid": 30000, "senior": 52000},
+    "team_mix": {"junior": 0.3, "mid": 0.5, "senior": 0.2},
+    "social_insurance_rate": 0.1875,
+    "social_insurance_cap_egp": 16700,
+    "other_on_costs_pct": 0.10,
+    "available_hours_per_month": 167,
+    "billable_hours_per_month": 113,
     "tools_and_cloud_egp": 24000
+  },
+  "overhead": {"ratio_of_labour": 0.685, "monthly_egp": null, "engineers": 10, "scales_with_payroll": true},
+  "scenarios": {"fx_rates": [50, 55.75, 60], "payroll_growth": [0, 0.16, 0.22], "payment_delay_days": [30, 60, 90]},
+  "policy": {"bench_factor": 0.5, "windfall_cap": 0.10, "indexation_mode": "one_way"},
+  "capacity": {"utilization_now": 0.676, "utilization_target": 0.75, "recruiting_months": 1, "ramp_months": 2, "ramp_productivity": 0.5},
+  "corridor": {"rate_low_usd": 25, "rate_mid_usd": 37, "rate_high_usd": 49, "bid_hours": 33, "win_rate": 0.39},
+  "retention": {"turnover": 0.10, "replacement_cost_factor": 0.8, "programme_effect": 0.30},
+  "cash": {"milestones": [{"month": 0, "pct": 0.3}, {"month": 2, "pct": 0.4}, {"month": 4, "pct": 0.3}], "delivery_months": 4, "bad_debt_probability": 0},
+  "startup": {"price_usd": 199, "variable_cost_usd": 7.5, "monthly_churn": 0.035, "cac_payback_months": 11, "fixed_costs_usd": 3000},
+  "export_it": {
+    "status": "NOT COUNTED IN ANY MARGIN. Re-check tier rates and the regional bonus rule on the ITIDA Export-IT page before presenting.",
+    "tier_rates_seen_on_itida_page": {"micro": 0.30, "small": 0.15, "medium_growth": 0.10},
+    "regional_bonus_seen": 0.10,
+    "regional_bonus_additive_or_relative": "UNCONFIRMED"
   }
 }

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">{{ t('help.title') }}</h1>
+<section class="card stack">
+  <p>{{ t('help.client') if user.role == 'client' else t('help.company') }}</p>
+  <p>{{ t('help.privacy') }}</p>
+  <p>{{ t('help.data') }}</p>
+</section>
+{% endblock %}

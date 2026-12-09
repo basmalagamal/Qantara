@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><h1 class="page-title">{{ t('company.proposals_title') }}</h1>
+  <label class="inline-filter">{{ t('common.filter_status') }}
+    <select id="status-filter">
+      <option value="">{{ t('common.all') }}</option>
+      {% for s in ['sent','viewed','under_review','offer_submitted','declined'] %}<option value="{{ s }}">{{ t('status_company.' ~ s) if s in ['sent','offer_submitted'] else t('status.' ~ s) }}</option>{% endfor %}
+    </select></label></div>
+<section class="card"><div id="proposals"><p class="muted">{{ t('common.loading') }}</p></div></section>
+{% endblock %}

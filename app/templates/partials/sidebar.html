@@ -1,0 +1,15 @@
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="/"><img src="/static/images/logo.svg" alt="{{ t('app.name') }}" width="132" height="32"></a>
+  <nav class="side-nav">
+    {% for key, href, icon in nav %}
+    <a href="{{ href }}" class="side-link{% if page == key %} active{% endif %}"{% if page == key %} aria-current="page"{% endif %}>
+      <svg class="ic"><use href="#i-{{ icon }}"/></svg><span>{{ t('nav.company_proposals') if (user.role == 'company' and key == 'proposals') else t('nav.company_profile') if (user.role == 'company' and key == 'profile') else t('nav.' ~ key) }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+  <div class="side-bottom">
+    <a href="/help" class="side-link{% if page == 'help' %} active{% endif %}"><svg class="ic"><use href="#i-help"/></svg><span>{{ t('nav.help') }}</span></a>
+    <button type="button" class="side-link as-button" data-action="logout"><svg class="ic"><use href="#i-logout"/></svg><span>{{ t('nav.logout') }}</span></button>
+  </div>
+</aside>
+<div class="scrim" data-action="toggle-nav"></div>

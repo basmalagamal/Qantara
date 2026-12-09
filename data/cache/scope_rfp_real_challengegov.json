@@ -1,119 +1,163 @@
 {
-  "summary": "Estimation for Challenge.gov SaaS platform implementation, data migration, customized multi-tier role management, OMB MAX SSO integration, analytics, open API, Section 508 compliance, and FedRAMP Moderate authorization documentation alignment.",
+  "summary": "Technical effort breakdown for delivering the Challenge.gov SaaS crowdsourcing platform, covering multi-tier administration, competition lifecycle management, public solver portal, submission evaluation, data migration and open APIs, FedRAMP Moderate security compliance, OMB MAX SSO/2FA integration, and analytics dashboards.",
   "epics": [
     {
-      "title": "Challenge Lifecycle & Evaluation Management",
-      "description": "Features for creating, scheduling, and managing multi-phase and time-limited crowdsourcing challenges, supporting monetary and non-monetary prizes, partner organization challenges, evaluator scoring with weighted criteria, and winner announcements.",
+      "title": "Multi-Tier Administration and Challenge Lifecycle Management",
+      "description": "Develop administrative controls for Overarching and Mid-Tier/Agency admins. Includes drafting, scheduling, launching, and managing single/multi-partner concurrent challenges, multi-phase structures, submission cutoffs, voting toggles, monetary/non-monetary prize configurations, agency-level branding, permalinks, and publication approval workflows.",
       "rfp_clause_refs": [
+        "3.1",
+        "3.2",
+        "3",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "18",
+        "19",
+        "20",
+        "25",
+        "29",
+        "30",
+        "31",
+        "32",
         "S44",
-        "S45"
+        "S45",
+        "S48",
+        "S49",
+        "S59",
+        "S60"
       ],
       "story_points": 21,
-      "hours_optimistic": 320,
-      "hours_likely": 420,
-      "hours_pessimistic": 550,
+      "hours_optimistic": 280,
+      "hours_likely": 350,
+      "hours_pessimistic": 450,
       "similar_project_ids": [
-        "P12"
+        "P12",
+        "P08"
       ]
     },
     {
-      "title": "Public Solver Portal & Community Engagement UI",
-      "description": "Mobile-friendly public platform allowing solvers to browse challenges, submit text/document/image solutions, participate in public discussions, view winner blogs, receive notifications, and access custom agency-branded landing pages.",
+      "title": "Public Solver Portal, Submissions, Evaluation and Community Features",
+      "description": "Implement public non-registration challenge browsing, search/filtering by dates/prizes/keywords, submission upload processing (documents, images, links), evaluator scoring workflow with weighted criteria, winner announcements, public/private solution views, solver collaboration features, host interaction, and social media integration.",
       "rfp_clause_refs": [
+        "3.1",
+        "3.2",
         "S46",
+        "16",
+        "21",
+        "22",
+        "23",
+        "24",
+        "27",
+        "33",
         "S50",
         "S51",
         "S52",
         "S53",
         "S55",
         "S56",
-        "S58"
+        "S58",
+        "S62"
       ],
       "story_points": 18,
-      "hours_optimistic": 280,
-      "hours_likely": 380,
-      "hours_pessimistic": 490,
+      "hours_optimistic": 220,
+      "hours_likely": 280,
+      "hours_pessimistic": 360,
+      "similar_project_ids": [
+        "P12",
+        "P08"
+      ]
+    },
+    {
+      "title": "Data Portability, Historical Data Import/Export & Open APIs",
+      "description": "Build CSV/XML data import engine to ingest historical and active Challenge.gov data, export features for ongoing and contract-end data extraction, continuous government data access mechanisms, and public Open APIs for challenge data access.",
+      "rfp_clause_refs": [
+        "3.1",
+        "4",
+        "5",
+        "7",
+        "8",
+        "9",
+        "10",
+        "39",
+        "S156",
+        "S157",
+        "S161",
+        "S168",
+        "S174"
+      ],
+      "story_points": 13,
+      "hours_optimistic": 140,
+      "hours_likely": 180,
+      "hours_pessimistic": 240,
       "similar_project_ids": [
         "P12"
       ]
     },
     {
-      "title": "Data Migration, Export & Open APIs",
-      "description": "Tooling for importing historical/current Challenge.gov data (CSV/XML), scheduled or end-of-contract full data export, and open RESTful APIs for public and agency data consumption.",
+      "title": "FedRAMP Moderate Security Controls, OMB MAX SSO & Compliance Integration",
+      "description": "Implement platform and application security baseline to comply with FedRAMP Moderate standards, OMB MAX Authentication-as-a-Service integration for agency admin 2FA/SSO, session controls, AES-256/TLS encryption, file virus scanning, audit logging, USGCB compliance, and Section 508 accessibility standards.",
       "rfp_clause_refs": [
-        "3.1"
-      ],
-      "story_points": 8,
-      "hours_optimistic": 110,
-      "hours_likely": 150,
-      "hours_pessimistic": 200,
-      "similar_project_ids": [
-        "P11"
-      ]
-    },
-    {
-      "title": "Access Control, Multi-Tier Roles & SSO Integration",
-      "description": "Implementation of multi-factor authentication (2FA), customized Challenge.gov/Agency administrator privilege hierarchies, and single sign-on integration via OMB MAX / federal agency credentials.",
-      "rfp_clause_refs": [
-        "S44",
-        "S45",
-        "S48",
-        "S49",
-        "S54",
+        "3.1",
+        "10.1",
+        "11.0",
+        "17",
+        "38",
+        "S106",
+        "S111",
+        "S112",
         "S113",
-        "S121"
+        "S120",
+        "S121",
+        "S124",
+        "S127",
+        "S129",
+        "S130",
+        "S183",
+        "S184"
       ],
-      "story_points": 8,
-      "hours_optimistic": 120,
-      "hours_likely": 160,
-      "hours_pessimistic": 220,
+      "story_points": 25,
+      "hours_optimistic": 320,
+      "hours_likely": 420,
+      "hours_pessimistic": 550,
       "similar_project_ids": [
         "P02"
       ]
     },
     {
-      "title": "Analytics, Search Terms & Visual Reporting Engine",
-      "description": "Integration with Digital Analytics Program (DAP), customized metrics dashboard, search term reporting, and aggregated visualizations across fiscal years and challenge types.",
+      "title": "Analytics, Visual Dashboards & Search Reporting",
+      "description": "Develop visual metrics dashboards for system and agency administrators to track competition metrics, fiscal year performance aggregations, search keyword analytics, and integration with the federal Digital Analytics Program (DAP).",
       "rfp_clause_refs": [
+        "3.1",
+        "3.2",
+        "28",
+        "S44",
+        "S45",
         "S48",
         "S50",
         "S57"
       ],
-      "story_points": 5,
-      "hours_optimistic": 80,
-      "hours_likely": 110,
-      "hours_pessimistic": 150,
+      "story_points": 8,
+      "hours_optimistic": 90,
+      "hours_likely": 120,
+      "hours_pessimistic": 160,
       "similar_project_ids": [
-        "P11"
-      ]
-    },
-    {
-      "title": "FedRAMP Security Assurance & Section 508 Accessibility",
-      "description": "Support for FedRAMP Moderate continuous monitoring, system security documentation (SSP, SAR, POA&M), penetration test remediation, and Section 508 accessibility verification.",
-      "rfp_clause_refs": [
-        "S106",
-        "S107",
-        "S111"
-      ],
-      "story_points": 13,
-      "hours_optimistic": 180,
-      "hours_likely": 240,
-      "hours_pessimistic": 320,
-      "similar_project_ids": [
-        "P12"
+        "P08"
       ]
     }
   ],
   "assumptions": [
-    "The underlying SaaS product is already FedRAMP Moderate authorized or currently in active authorization status.",
-    "Historical Challenge.gov data will be provided in a clean, standard XML or CSV format compatible with migration scripts.",
-    "OMB MAX authentication endpoint documentation and test environment access will be provided during onboarding."
+    "Historical Challenge.gov data provided for migration will follow standard CSV/XML formats with clear data dictionaries.",
+    "OMB MAX Integration APIs and documentation will be accessible without structural delays during development.",
+    "The core platform software architecture is pre-authorized or ready for FedRAMP Moderate ATO review."
   ],
   "risks": [
-    "Delays in OMB MAX API integration or federal SSO credentialing response times could impact authentication setup schedules.",
-    "Government security audits or penetration test findings may demand rapid 30-day/90-day remediation cycles requiring unplanned engineering resources."
+    "Delays in OMB MAX 2FA/SSO interagency testing could impact delivery timelines for administrative access.",
+    "Complex legacy data structures in historical Challenge.gov archives may increase import and validation effort.",
+    "Strict FedRAMP Moderate security documentation and vulnerability scanning requirements can cause unexpected rework cycles."
   ],
-  "duration_weeks": 36,
+  "duration_weeks": 20,
   "confidence": 0.82,
   "_segmentation": "6902a65c3246"
 }

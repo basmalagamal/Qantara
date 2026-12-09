@@ -30,7 +30,7 @@ Everything below is done from VS Code. Commands go in the VS Code terminal (Powe
 
 ## Part D. Check that everything works
 
-7. Run `uv run pytest`. Expect **139 passed**. These tests use a fake model, so they need no key and no internet.
+7. Run `uv run pytest`. Expect **221 passed**. These tests use a fake model, so they need no key and no internet.
 8. Build the Chroma index: `uv run python -m scripts.build_index`.
    The first run downloads the embedding model, so it needs internet and a few minutes. It prints the top matching past projects for `rfp_1`. Expected: the online store project appears near the top. If it fails, set `RETRIEVER=keyword` in `.env` and continue; the app still works.
 9. First real Gemini call, from the terminal: `uv run python -m scripts.try_scope rfp_1`.
@@ -57,11 +57,27 @@ Everything below is done from VS Code. Commands go in the VS Code terminal (Powe
    In the scope response check `source`: `gemini` means a live answer, `cache_fallback` means the model failed or no key was found, `warnings` explains why.
 12. Stop the server with **Ctrl+C**.
 
+## Part E2. The web page and the financial tools
+
+With the server running, open http://127.0.0.1:8000/app/ . You will see the contract inputs, five result panels, a list of
+warnings and the Assumptions table. Try this:
+
+1. Change **EGP per USD** to 50 and **Payroll growth** to 22%, and watch the margin and the scenario grid change.
+2. Click **Find budget and terms in the RFP** (Sample RFP 1). It shows the sentence it found. A person must confirm it, so press
+   **Use USD 45,000 as client budget** and the price corridor ceiling changes.
+3. Open the Assumptions table at the bottom. Each number shows SOURCED, DERIVED, KNOB or YOURS.
+
+In the docs page (`/docs`) you can also try `POST /api/v1/deals/analyze` with `{"hours": 1087, "hours_low": 738, "hours_high": 1610}`.
+
+**Replace the exchange rate every day you present.** Put today's rate and its date in `data/config.json` under `usd_egp`
+(value and as_of). The page warns when the rate is more than 7 days old.
+
 ## Part F. The data you should fill in or replace
 
 | File | What to do |
 |---|---|
-| `data/config.json` | Check every value: overhead %, target margin, pool share, engineers, exchange rate (put today's CBE rate and its date). Fill the **`rate_card`**: monthly gross pay per level, team mix (must add up to 1), employer load, billable hours per month, tools and cloud cost. Set `"confirmed": true` only when the numbers are real. They are assumptions, not facts |
+| `data/config.json` | Check every value. The key ones: `usd_egp` (today's CBE rate and its date), `rate_card` (monthly gross pay per level, team mix that adds up to 1, other on-costs, billable hours, tools), `overhead` (a ratio of labour, or `monthly_egp` for your own overhead), `scenarios`, `cash.milestones`, `retention`. Set `"confirmed": true` in `rate_card` only when the numbers are real. Any value you change is shown as YOURS on the page |
+| `data/assumptions.json` | The label and source of each value. Do not edit unless you add or change a source |
 | `data/past_projects.json` | Replace the sample projects with real ones if you can. One entry per project: `id`, `split` (`train` or `test`), `title`, `summary` (what was built), `tech_tags`, `story_points`, `estimated_hours`, `actual_hours`, `contract_usd`. Keep at least 8 `train` and 3 `test`. Ask founders or teammates for 3 to 5 finished projects, anonymised |
 | `data/engineers.json` | Sample engineers for the radar. Keep them fictional |
 | `data/rfp_*.txt` | Add your own RFPs as `data/<id>.txt`. The id may contain only lowercase letters, digits, `_` and `-` |

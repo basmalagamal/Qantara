@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('app.name') }}{% endblock %}</title>
+  <link rel="icon" href="/static/images/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script type="application/json" id="i18n-data">{{ i18n_json }}</script>
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body data-page="{{ page }}" data-role="{{ user.role if user else '' }}" data-lang="{{ lang }}"{% if item_id is defined %} data-id="{{ item_id }}"{% endif %}>
+{% include "partials/icons.html" %}
+{% if user %}
+<div class="layout">
+  {% include "partials/sidebar.html" %}
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn nav-toggle" type="button" aria-label="{{ t('nav.menu') }}" data-action="toggle-nav"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="topbar-spacer"></div>
+      <nav class="lang-switch" aria-label="{{ t('lang.switch') }}">
+        <a href="/lang/en?next={{ request.url.path }}" {% if lang == 'en' %}aria-current="true"{% endif %}>EN</a>
+        <a href="/lang/ar?next={{ request.url.path }}" {% if lang == 'ar' %}aria-current="true"{% endif %}>ع</a>
+      </nav>
+      <div class="account">
+        <span class="avatar" aria-hidden="true">{{ (company_name or user.full_name)[:2] | upper }}</span>
+        <span class="account-name">{{ company_name or user.full_name }}</span>
+      </div>
+    </header>
+    <main class="content" id="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}
+<main class="auth-wrap">{% block auth %}{% endblock %}</main>
+{% endif %}
+<div class="toast-host" id="toasts" role="status" aria-live="polite"></div>
+<dialog class="dialog" id="confirm-dialog">
+  <form method="dialog">
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" value="cancel">{{ t('common.cancel') }}</button>
+      <button class="btn btn-primary" value="ok" id="confirm-ok">{{ t('common.confirm') }}</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

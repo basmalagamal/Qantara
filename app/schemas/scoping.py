@@ -66,3 +66,18 @@ class ScopeResponse(BaseModel):
     coverage: Coverage
     similar_projects: list[SimilarProject]
     warnings: list[str] = Field(default_factory=list)
+
+
+class TermsRequest(BaseModel):
+    """Send exactly one of: rfp_id (a file in data/) or text (pasted RFP)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    rfp_id: str | None = Field(default=None, pattern=r"^[a-z0-9_-]{1,40}$")
+    text: str | None = Field(default=None, min_length=50, max_length=60_000)
+
+    @model_validator(mode="after")
+    def _exactly_one_source(self) -> "TermsRequest":
+        if (self.rfp_id is None) == (self.text is None):
+            raise ValueError("send exactly one of rfp_id or text")
+        return self

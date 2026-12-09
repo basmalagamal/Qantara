@@ -1,8 +1,19 @@
+import pytest
 from fastapi.testclient import TestClient
 
+from app.core.config import get_pricing_config
 from app.main import app
+from tests.conftest import golden_config
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def golden():
+    """These tests use fixed numbers, so editing data/config.json cannot break them."""
+    app.dependency_overrides[get_pricing_config] = golden_config
+    yield
+    app.dependency_overrides.clear()
 
 
 def test_health():
@@ -40,9 +51,10 @@ def test_scenarios_endpoint():
 
 def test_from_hours_endpoint():
     body = client.post("/api/v1/quotes/from-hours", json={"hours": 1000, "hours_low": 800, "hours_high": 1400, "price_usd": 36000}).json()
-    assert body["minimum_price_usd"] == {"low": 10600.0, "expected": 13000.0, "high": 17800.0}
-    assert body["blended_hourly_cost_egp"] == 302.0 and body["engineers"] == 4 and body["duration_weeks"] == 7
-    assert body["quote"]["retention_pool_egp"] == 190140.0
+    assert body["minimum_price_usd"] == {"low": 14000.0, "expected": 17400.0, "high": 24000.0}
+    assert body["blended_hourly_cost_egp"] == 321.34 and body["overhead_per_hour_egp"] == 220.12
+    assert body["engineers"] == 4 and body["duration_weeks"] == 7
+    assert body["quote"]["retention_pool_egp"] == 200216.65
     assert body["rate_card_confirmed"] is False
 
 

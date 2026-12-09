@@ -25,6 +25,13 @@ class QuoteRequest(BaseModel):
     )
 
 
+class ScenarioRequest(QuoteRequest):
+    """Scenario grid input. Send `hours` (scoped, calibrated) to price the actual project cost;
+    without it the legacy flat labour base from config.json is used."""
+
+    hours: Decimal | None = Field(default=None, gt=0, le=100_000)
+
+
 class BarShares(BaseModel):
     """Where each pound of revenue goes. The four values add up to 1."""
 

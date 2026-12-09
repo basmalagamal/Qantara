@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ t('auth.register') }} · {{ t('app.name') }}{% endblock %}
+{% block auth %}
+<section class="auth-card card">
+  <img src="/static/images/logo-dark.svg" alt="{{ t('app.name') }}" width="150" height="36" class="auth-logo">
+  <h1>{{ t('auth.register_title') }}</h1>
+  <form id="register-form" class="form" novalidate>
+    <fieldset class="role-pick">
+      <legend>{{ t('auth.role') }}</legend>
+      <label class="radio-card"><input type="radio" name="role" value="client" checked><span>{{ t('auth.role_client') }}</span></label>
+      <label class="radio-card"><input type="radio" name="role" value="company"><span>{{ t('auth.role_company') }}</span></label>
+    </fieldset>
+    <label>{{ t('auth.full_name') }}<input name="full_name" required minlength="2" maxlength="160" autocomplete="name"></label>
+    <label data-for-role="client">{{ t('auth.organization') }}<input name="organization" maxlength="160" autocomplete="organization"></label>
+    <label data-for-role="company" hidden>{{ t('auth.company_name') }}<input name="company_name" minlength="2" maxlength="160"></label>
+    <label>{{ t('auth.email') }}<input type="email" name="email" required autocomplete="email" maxlength="255"></label>
+    <label>{{ t('auth.password') }}<input type="password" name="password" required minlength="10" maxlength="128" autocomplete="new-password"><small class="muted">{{ t('auth.password_hint') }}</small></label>
+    <p class="form-error" data-error hidden></p>
+    <button class="btn btn-primary btn-block" type="submit">{{ t('auth.register') }}</button>
+  </form>
+  <p class="muted center">{{ t('auth.have_account') }} <a href="/login">{{ t('auth.login') }}</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="back" href="/client/projects">← {{ t('common.back') }}</a>
+<div class="page-head"><h1 class="page-title" id="project-title">…</h1><div class="head-actions" id="project-actions"></div></div>
+<section class="card" id="analysis"><p class="muted">{{ t('common.loading') }}</p></section>
+<section class="card step" id="matches-section">
+  <header class="step-head"><div><h2>{{ t('client.step2_title') }}</h2><p class="muted">{{ t('client.step2_sub') }}</p></div></header>
+  <div id="matches"></div>
+</section>
+<section class="card"><h2>{{ t('client.step3_title') }}</h2><div id="submissions"></div></section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">{{ t('company.analytics_title') }}</h1>
+<div class="grid-2">
+  <section class="card"><h2>{{ t('company.a.by_status') }}</h2><div id="chart-status"></div></section>
+  <section class="card"><h2>{{ t('company.a.recommendations') }}</h2><div id="chart-rec"></div></section>
+  <section class="card"><h2>{{ t('company.a.history_tech') }}</h2><div id="chart-tech"></div></section>
+  <section class="card"><h2>{{ t('company.a.offers') }}</h2><div id="offer-summary"></div></section>
+</div>
+{% endblock %}

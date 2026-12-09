@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="back" href="/company/proposals">← {{ t('common.back') }}</a>
+<div class="page-head"><div><h1 class="page-title" id="p-title">…</h1><p class="muted" id="p-from"></p></div><div id="p-status"></div></div>
+<p class="private-note">{{ t('company.private_note') }}</p>
+<nav class="tabs" role="tablist">
+  <button role="tab" class="tab active" data-tab="scope" aria-selected="true">{{ t('company.tab_scope') }}</button>
+  <button role="tab" class="tab" data-tab="history" aria-selected="false">{{ t('company.tab_history') }}</button>
+  <button role="tab" class="tab" data-tab="estimate" aria-selected="false">{{ t('company.tab_estimate') }}</button>
+  <button role="tab" class="tab" data-tab="finance" aria-selected="false">{{ t('company.tab_finance') }}</button>
+  <button role="tab" class="tab" data-tab="decision" aria-selected="false">{{ t('company.tab_decision') }}</button>
+</nav>
+<section class="card" id="analysis-controls">
+  <form id="analyze-form" class="form form-row" novalidate>
+    <label class="check grow"><input type="checkbox" name="ai_consent"> {{ t('company.ai_consent_label') }}</label>
+    <label>{{ t('company.hours_override') }}<input type="number" name="hours_override" min="1" step="1"></label>
+    <label>{{ t('company.test_price') }}<input type="number" name="price_usd" min="1" step="100"></label>
+    <button class="btn btn-primary" type="submit" id="analyze-btn">{{ t('company.run_analysis') }}</button>
+  </form>
+</section>
+<section class="card tab-panel" data-panel="scope"></section>
+<section class="card tab-panel" data-panel="history" hidden></section>
+<section class="card tab-panel" data-panel="estimate" hidden></section>
+<section class="card tab-panel" data-panel="finance" hidden></section>
+<section class="card tab-panel" data-panel="decision" hidden></section>
+{% endblock %}

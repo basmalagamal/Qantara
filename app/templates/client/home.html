@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome">
+  <h1>{{ t('client.hello', name=user.full_name.split(' ')[0]) }}</h1>
+  <p class="muted">{{ t('client.subtitle') }}</p>
+</section>
+{% include "partials/rfp_form.html" %}
+<section class="card step" id="matches-section" hidden>
+  <header class="step-head"><span class="step-num">2</span><div><h2>{{ t('client.step2_title') }}</h2><p class="muted">{{ t('client.step2_sub') }}</p></div>
+    <a class="link-arrow" id="matches-link" href="#">{{ t('client.view_details') }}</a></header>
+  <div id="matches"></div>
+</section>
+<section class="card step">
+  <header class="step-head"><span class="step-num">3</span><div><h2>{{ t('client.step3_title') }}</h2></div>
+    <a class="link-arrow" href="/client/proposals">{{ t('common.view_all') }}</a></header>
+  <div id="latest-status"><p class="muted">{{ t('common.loading') }}</p></div>
+</section>
+{% endblock %}

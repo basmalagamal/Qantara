@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome">
+  <h1>{{ t('company.welcome', name=company_name) }}</h1>
+  <p class="muted">{{ t('company.subtitle') }}</p>
+</section>
+<section class="stats" id="stats">
+  <div class="stat card"><span class="stat-ic blue"><svg class="ic"><use href="#i-file"/></svg></span><strong data-stat="new">–</strong><span>{{ t('company.new_proposals') }}</span></div>
+  <div class="stat card"><span class="stat-ic teal"><svg class="ic"><use href="#i-check"/></svg></span><strong data-stat="in_review">–</strong><span>{{ t('company.in_review') }}</span></div>
+  <div class="stat card"><span class="stat-ic indigo"><svg class="ic"><use href="#i-send"/></svg></span><strong data-stat="offers_submitted">–</strong><span>{{ t('company.offers_submitted') }}</span></div>
+  <div class="stat card"><span class="stat-ic gray"><svg class="ic"><use href="#i-archive"/></svg></span><strong data-stat="history_count">–</strong><span>{{ t('company.history_count') }}</span></div>
+</section>
+<section class="card">
+  <header class="card-head"><h2>{{ t('company.incoming') }}</h2><a class="link-arrow" href="/company/proposals">{{ t('common.view_all') }}</a></header>
+  <div id="incoming"><p class="muted">{{ t('common.loading') }}</p></div>
+</section>
+<div id="dash-warnings"></div>
+{% endblock %}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Export Deal Desk</title>
+<style>
+:root{--bg:#eef4f7;--ink:#0e2a3b;--mut:#46606f;--line:#c4d5de;--panel:#fbfdfe;--teal:#0b7a75;--tealbg:#d9efec;--gold:#a56f00;--goldbg:#fbf0d2;--red:#b3402a;--redbg:#f7ddd6;--neu:#e4edf1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2a3a;--ink:#e8f1f5;--mut:#9db5c3;--line:#26485c;--panel:#143447;--teal:#4fc3b9;--tealbg:#12474a;--gold:#f0c24b;--goldbg:#3b3315;--red:#ff9a85;--redbg:#4a2620;--neu:#1b3d52}}
+:root[data-theme="dark"]{--bg:#0f2a3a;--ink:#e8f1f5;--mut:#9db5c3;--line:#26485c;--panel:#143447;--teal:#4fc3b9;--tealbg:#12474a;--gold:#f0c24b;--goldbg:#3b3315;--red:#ff9a85;--redbg:#4a2620;--neu:#1b3d52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}
+.note{color:var(--mut);font-size:13px}
+button,select,input{font:inherit;color:var(--ink)}
+button{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+button.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.in{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.in label{display:block;font-size:12px;color:var(--mut)}
+.in input,.in select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tile{background:var(--neu);border-radius:10px;padding:10px 12px}.tile span{display:block;font-size:12px;color:var(--mut)}.tile b{font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:5px 6px;text-align:left;border-top:1px solid var(--line)}th{border-top:0;color:var(--mut);font-weight:500}
+.ok{background:var(--tealbg)}.bad{background:var(--redbg)}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.SOURCED{background:var(--tealbg);color:var(--teal)}.DERIVED{background:var(--neu);color:var(--ink)}.KNOB{background:var(--goldbg);color:var(--gold)}.YOURS{background:var(--ink);color:var(--bg)}
+ul.w2{margin:6px 0 0;padding-left:18px}ul.w2 li{margin:3px 0}
+.bar{position:relative;height:46px;margin:22px 8px 10px;background:var(--neu);border-radius:6px}
+.mk{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}.mk span{position:absolute;top:-16px;left:-30px;width:62px;text-align:center;font-size:10px;color:var(--mut)}
+.mk.p{background:var(--teal);width:4px}.mk.p span,.mk.dn span{top:auto;bottom:-30px}.mk.p span{color:var(--teal)}
+svg text{fill:var(--mut);font-size:10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+#err{color:var(--red);font-size:13px}
+.scroll{overflow-x:auto}
+@media (max-width:520px){h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div><h1>Export Deal Desk</h1><div class="note">Prototype. Every number is a benchmark or a knob, not a fact about your agency. See the Assumptions table at the bottom.</div></div><button class="o" id="tg" type="button">Switch theme</button></header>
+
+<div class="card" style="margin-top:12px">
+<h2>The contract</h2>
+<div class="in">
+<div><label for="hours">Expected hours</label><input id="hours" type="number" value="1087" min="1"></div>
+<div><label for="hl">Optimistic hours</label><input id="hl" type="number" value="738" min="1"></div>
+<div><label for="hh">Pessimistic hours</label><input id="hh" type="number" value="1610" min="1"></div>
+<div><label for="price">Price in USD (empty = hours x low market rate)</label><input id="price" type="number" min="1" placeholder="auto"></div>
+<div><label for="fx">EGP per USD</label><input id="fx" type="number" step="0.05" value="55.75"></div>
+<div><label for="g">Payroll growth</label><select id="g"><option value="0">0%</option><option value="0.16">16% (Mercer 2026)</option><option value="0.22">22% (high case)</option></select></div>
+<div><label for="budget">Client budget in USD (confirmed)</label><input id="budget" type="number" min="1" placeholder="none"></div>
+<div><label for="idx">Share of pay indexed to the dollar: <b id="idxv">0%</b></label><input id="idx" type="range" min="0" max="1" step="0.05" value="0"></div>
+</div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<button id="go" type="button">Analyze</button>
+<select id="rfp" aria-label="RFP"><option value="rfp_1">Sample RFP 1</option><option value="rfp_2">Sample RFP 2</option><option value="rfp_real_challengegov">Real public RFQ</option></select>
+<button class="o" id="terms" type="button">Find budget and terms in the RFP</button>
+<span id="err"></span>
+</div>
+<div id="found" class="note" style="margin-top:8px"></div>
+</div>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="grid">
+<div class="card"><h2>1. Break-even exchange rate</h2><div id="risk"></div></div>
+<div class="card"><h2>2. Cash curve (client payment delay)</h2><div id="cash"></div></div>
+<div class="card"><h2>3. Price corridor</h2><div id="corr"></div></div>
+<div class="card"><h2>4. Capacity-aware floor</h2><div id="cap"></div></div>
+<div class="card"><h2>5. Retention funding plan</h2><div id="ret"></div></div>
+<div class="card"><h2>What to watch</h2><ul class="w2" id="warn"></ul></div>
+</div>
+
+<div class="card" style="margin-top:12px"><h2>Assumptions <span class="note" id="ov"></span></h2>
+<div class="note">SOURCED: public benchmark about other companies or countries. DERIVED: calculated from sourced numbers. KNOB: a choice with no source. YOURS: you changed it in data/config.json.</div>
+<div class="scroll"><table id="ass"></table></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>n==null?'n/a':Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
+const pct=(n,d=1)=>n==null?'n/a':(Number(n)*100).toFixed(d)+'%';
+async function api(path,body){
+  const r=await fetch('/api/v1'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(!r.ok){throw new Error((await r.text()).slice(0,300))}
+  return r.json();
+}
+function payload(){
+  const p={hours:+$('hours').value,fx_rate:+$('fx').value,payroll_growth:+$('g').value,indexation_share:+$('idx').value};
+  if($('hl').value)p.hours_low=+$('hl').value; if($('hh').value)p.hours_high=+$('hh').value;
+  if($('price').value)p.price_usd=+$('price').value; if($('budget').value)p.client_budget_usd=+$('budget').value;
+  return p;
+}
+function tiles(d){
+  const gap=d.cash.find(c=>c.delay_days===60)||d.cash[1]||d.cash[0];
+  const mp=d.minimum_price_usd;
+  const t=[['Price (USD)',fmt(d.price_usd)],['Margin',pct(d.risk.margin_pct)],['Break-even rate',fmt(d.risk.break_even_rate,2)],
+    ['Floor price (USD)',fmt(d.corridor.floor_price_rounded_usd)],['Minimum price range',fmt(mp.low)+' to '+fmt(mp.high)],
+    ['Funding gap at '+gap.delay_days+' days',fmt(gap.funding_gap_egp)+' EGP'],['Retention budget cap',pct(d.retention.budget_cap_rate)+' of payroll']];
+  $('tiles').innerHTML=t.map(x=>`<div class="tile"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('');
+}
+function risk(d){
+  const r=d.risk,rates=[...new Set(r.grid.map(c=>c.fx_rate))],gs=[...new Set(r.grid.map(c=>c.payroll_growth))];
+  let h=`<p>The pound can strengthen to <b>${fmt(r.break_even_rate,2)}</b> before this contract loses money (cushion ${pct(r.cushion)}). It falls under the target margin at <b>${fmt(r.target_rate,2)}</b>.</p>`;
+  h+='<div class="scroll"><table><tr><th>Payroll growth / rate</th>'+rates.map(x=>`<th>${fmt(x,2)}</th>`).join('')+'</tr>';
+  gs.forEach(g=>{h+=`<tr><td>${pct(g,0)}</td>`+rates.map(x=>{const c=r.grid.find(k=>k.fx_rate===x&&k.payroll_growth===g);return `<td class="${c.target_met?'ok':'bad'}">${pct(c.margin_pct)}</td>`}).join('')+'</tr>'});
+  $('risk').innerHTML=h+'</table></div><div class="note">Margin by scenario. Green meets the '+pct(r.target_margin,0)+' target.</div>';
+}
+function cash(d){
+  const cs=d.cash,W=420,H=170,P=28,colors=['#0b7a75','#a56f00','#b3402a'];
+  const maxM=Math.max(...cs.map(c=>c.rows.length-1)),all=cs.flatMap(c=>c.rows.map(r=>r.cumulative_egp));
+  const lo=Math.min(0,...all),hi=Math.max(0,...all),x=m=>P+m*(W-2*P)/maxM,y=v=>H-P-(v-lo)*(H-2*P)/(hi-lo||1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumulative cash by month for three client payment delays"><line x1="${P}" x2="${W-P}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/>`;
+  cs.forEach((c,i)=>{s+=`<polyline fill="none" stroke="${colors[i%3]}" stroke-width="2" points="${c.rows.map(r=>x(r.month)+','+y(r.cumulative_egp)).join(' ')}"/>`});
+  for(let m=0;m<=maxM;m++)s+=`<text x="${x(m)}" y="${H-8}" text-anchor="middle">${m}</text>`;
+  s+=`<text x="${P}" y="12">EGP ${fmt(hi)}</text><text x="${P}" y="${H-P-2}">${fmt(lo)}</text></svg>`;
+  s+='<div class="legend">'+cs.map((c,i)=>`<span><i style="background:${colors[i%3]}"></i>${c.delay_days} days: gap EGP ${fmt(c.funding_gap_egp)}</span>`).join('')+'</div><div class="note">Months on the axis. A profitable contract can still need cash up front.</div>';
+  $('cash').innerHTML=s;
+}
+function corr(d){
+  const c=d.corridor,pts=[['break-even',c.break_even_price_usd],['floor',c.floor_price_usd],['target',c.target_price_usd],['ceiling',c.ceiling_usd],['your price',d.price_usd]].filter(p=>p[1]!=null);
+  const mn=Math.min(...pts.map(p=>p[1]))*0.92,mx=Math.max(...pts.map(p=>p[1]))*1.05,pos=v=>((v-mn)/(mx-mn)*100).toFixed(1)+'%';
+  let h='<div class="bar" style="margin-bottom:34px">'+pts.map((p,i)=>`<div class="mk ${p[0]==='your price'?'p':(i%2?'dn':'')}" style="left:${pos(p[1])}"><span>${esc(p[0])}<br>${fmt(p[1])}</span></div>`).join('')+'</div>';
+  h+=`<p>Bid cost EGP ${fmt(c.bid_cost_egp)}. At USD ${fmt(c.test_price_usd)} the margin is EGP ${fmt(c.margin_egp_at_test_price)}, so the bid is worth it if you win at least <b>${pct(c.min_win_probability)}</b> of such bids. Expected value EGP ${fmt(c.expected_value_egp)}. Each win costs about ${fmt(c.hours_of_senior_time_per_win,0)} hours of senior time.</p>`;
+  h+=`<div class="note">Ceiling: ${esc(c.ceiling_source||'none')}. Market range USD ${fmt(c.market_low_usd)} to ${fmt(c.market_high_usd)} (advertised rates).</div>`;
+  $('corr').innerHTML=h;
+}
+function cap(d){
+  const c=d.capacity;
+  $('cap').innerHTML=`<p>Idle hours per month: <b>${fmt(c.idle_hours_per_month)}</b> against ${fmt(c.needed_hours_per_month)} needed (${pct(c.idle_share,0)} covered).</p><p>Bench floor <b>USD ${fmt(c.bench_floor_usd)}</b>, full floor USD ${fmt(c.full_floor_usd)}, break-even USD ${fmt(c.break_even_price_usd)}. A hire costs about EGP ${fmt(c.hiring_step_cost_egp)} to bring up to speed.</p>`+(c.guardrail_triggered?'<p class="bad" style="padding:6px;border-radius:6px">Guardrail: the bench floor is below break-even and needs approval.</p>':'');
+}
+function ret(d){
+  const r=d.retention;
+  $('ret').innerHTML=`<p>Budget cap <b>${pct(r.budget_cap_rate)}</b> of payroll (EGP ${fmt(r.annual_budget_egp)} a year for the demo team). It pays for itself if it prevents about <b>${fmt(r.breakeven_departures_prevented,2)}</b> departures a year (${pct(r.breakeven_share_of_expected,0)} of ${fmt(r.expected_departures_per_year,1)} expected). ${r.plausible?'That is within the assumed programme effect.':'That is more than the programme is assumed to prevent.'}</p><p>Payroll is ${pct(r.payroll_share_of_revenue)} of revenue, so indexing ${pct(r.indexation_share_used,0)} of pay gives engineers ${pct(r.engineers_share_of_windfall)} of a pound-weakening windfall. The largest share within the cap is ${pct(r.max_indexation_share,0)}.</p>`;
+}
+function ass(d){
+  $('ov').textContent=d.overrides_count?'('+d.overrides_count+' changed by you)':'';
+  let h='<tr><th>Assumption</th><th>Value</th><th>Label</th><th>Source</th><th>As of</th></tr>';
+  d.assumptions.forEach(a=>{const v=typeof a.current==='object'?JSON.stringify(a.current):a.current;
+    const src=a.source_url?`<a href="${esc(a.source_url)}" target="_blank" rel="noopener">${esc(a.source_name)}</a>`:esc(a.source_name);
+    h+=`<tr><td>${esc(a.name)}</td><td>${esc(v)} <span class="note">${esc(a.unit)}</span></td><td><span class="badge ${a.label_effective}">${a.label_effective}</span></td><td>${src}</td><td>${esc(a.as_of)}</td></tr>`});
+  $('ass').innerHTML=h;
+}
+async function run(){
+  $('err').textContent='';
+  try{const d=await api('/deals/analyze',payload());tiles(d);risk(d);cash(d);corr(d);cap(d);ret(d);ass(d);
+    $('warn').innerHTML=d.warnings.map(w=>`<li>${esc(w)}</li>`).join('');}
+  catch(e){$('err').textContent='Could not analyze: '+e.message}
+}
+async function findTerms(){
+  $('found').textContent='Searching...';
+  try{const t=await api('/rfps/terms',{rfp_id:$('rfp').value});
+    if(!t.terms.length){$('found').textContent='No budget or terms found. '+t.warnings.join(' ');return}
+    $('found').innerHTML='<b>Found in the RFP (a person must confirm):</b><ul class="w2">'+t.terms.map((x,i)=>{
+      const use=(x.name==='budget'&&(x.value.high_usd||x.value.low_usd))?` <button class="o" data-b="${x.value.high_usd||x.value.low_usd}" type="button">Use USD ${fmt(x.value.high_usd||x.value.low_usd)} as client budget</button>`:'';
+      return `<li><b>${esc(x.name.replace('_',' '))}</b>: ${esc(x.quote)} <span class="note">${esc(JSON.stringify(x.value))}</span>${use}</li>`}).join('')+'</ul>'+(t.warnings.length?'<div>'+esc(t.warnings.join(' '))+'</div>':'');
+    document.querySelectorAll('#found button[data-b]').forEach(b=>b.onclick=()=>{$('budget').value=b.dataset.b;run()});
+  }catch(e){$('found').textContent='Could not read the RFP: '+e.message}
+}
+$('go').onclick=run;$('terms').onclick=findTerms;
+['hours','hl','hh','price','fx','g','budget'].forEach(i=>$(i).onchange=run);
+$('idx').oninput=()=>{$('idxv').textContent=Math.round($('idx').value*100)+'%'};$('idx').onchange=run;
+const root=document.documentElement;
+function dark(){const t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+$('tg').onclick=()=>root.setAttribute('data-theme',dark()?'light':'dark');
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="back" id="back-link" href="/client/projects/{{ item_id }}">← {{ t('common.back') }}</a>
+<h1 class="page-title">{{ t('client.compare_title') }}: <span id="compare-title"></span></h1>
+<section class="card"><div id="compare"><p class="muted">{{ t('common.loading') }}</p></div></section>
+{% endblock %}

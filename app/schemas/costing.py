@@ -42,7 +42,9 @@ class HoursQuote(BaseModel):
     duration_weeks: int
     duration_months: Number
     blended_hourly_cost_egp: Number
+    overhead_per_hour_egp: Number
     labour_cost_egp: Number  # before any payroll increase
+    overhead_cost_egp: Number  # allocated per billable hour
     tools_cost_egp: Number
     fx_rate: Number
     payroll_increase: Number

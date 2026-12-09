@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1 class="page-title">{{ t('company.history_title') }}</h1><p class="muted">{{ t('company.history_sub') }}</p></div>
+  <button class="btn btn-primary" id="add-history" type="button">{{ t('company.add_history') }}</button></div>
+<section class="card" id="history-form-card" hidden>
+  <form id="history-form" class="form grid-2" novalidate>
+    <input type="hidden" name="id">
+    <label>{{ t('company.h.name') }}<input name="name" required minlength="2" maxlength="200"></label>
+    <label>{{ t('company.h.reference') }}<input name="reference" maxlength="40"></label>
+    <label class="span-2">{{ t('company.h.description') }}<textarea name="description" rows="3" maxlength="4000"></textarea></label>
+    <label>{{ t('company.h.technologies') }}<input name="technologies" data-list><small class="muted">{{ t('common.comma_hint') }}</small></label>
+    <label>{{ t('company.h.industry') }}<input name="industry" maxlength="80"></label>
+    <label>{{ t('company.h.complexity') }}<select name="complexity"><option value="">—</option><option value="low">{{ t('complexity.low') }}</option><option value="medium">{{ t('complexity.medium') }}</option><option value="high">{{ t('complexity.high') }}</option></select></label>
+    <label>{{ t('company.h.outcome') }}<select name="outcome"><option value="">—</option><option value="delivered">{{ t('outcome.delivered') }}</option><option value="delivered_late">{{ t('outcome.delivered_late') }}</option><option value="cancelled">{{ t('outcome.cancelled') }}</option></select></label>
+    <label>{{ t('company.h.estimated_hours') }}<input type="number" name="estimated_hours" min="1" data-num></label>
+    <label>{{ t('company.h.actual_hours') }}<input type="number" name="actual_hours" min="1" data-num></label>
+    <label>{{ t('company.h.duration_weeks') }}<input type="number" name="duration_weeks" min="1" step="0.5" data-num></label>
+    <label>{{ t('company.h.team_size') }}<input type="number" name="team_size" min="1" step="1" data-int></label>
+    <label>{{ t('company.h.historical_cost') }}<input type="number" name="historical_cost" min="0" data-num></label>
+    <div class="span-2 checks">
+      <label class="check"><input type="checkbox" name="use_for_matching" checked> {{ t('company.h.use_for_matching') }}</label>
+      <label class="check"><input type="checkbox" name="public_reference"> {{ t('company.h.public_reference') }}</label>
+    </div>
+    <p class="form-error span-2" data-error hidden></p>
+    <div class="form-actions span-2"><button class="btn btn-ghost" type="button" id="cancel-history">{{ t('common.cancel') }}</button><button class="btn btn-primary" type="submit">{{ t('common.save') }}</button></div>
+  </form>
+</section>
+<section class="card"><div id="history-list"><p class="muted">{{ t('common.loading') }}</p></div></section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">{{ t('company.settings_title') }}</h1>
+<section class="card">
+  <h2>{{ t('company.costs_title') }}</h2>
+  <p class="muted">{{ t('company.costs_sub') }}</p>
+  <form id="costs-form" class="form grid-2" novalidate>
+    <label class="check span-2"><input type="checkbox" name="confirmed"> {{ t('company.c.confirmed') }}</label>
+    <label>{{ t('company.c.cost_currency') }}<input name="cost_currency" maxlength="3" pattern="[A-Z]{3}" placeholder="EGP"></label>
+    {% for f in ['fx_rate','avg_monthly_cost_junior','avg_monthly_cost_mid','avg_monthly_cost_senior','mix_junior','mix_mid','mix_senior','billable_hours_per_month','overhead_ratio_of_labour','tools_and_cloud','target_margin','payroll_increase'] %}
+    <label>{{ t('company.c.' ~ f) }}<input type="number" step="any" min="0" name="{{ f }}" data-num><small class="muted" data-default="{{ f }}"></small></label>
+    {% endfor %}
+    <p class="form-error span-2" data-error hidden></p>
+    <div class="form-actions span-2"><button class="btn btn-primary" type="submit">{{ t('common.save') }}</button></div>
+  </form>
+</section>
+<section class="card">
+  <h2>{{ t('lang.switch') }}</h2>
+  <p><a href="/lang/en?next=/company/settings">English</a> · <a href="/lang/ar?next=/company/settings">العربية</a></p>
+</section>
+{% endblock %}

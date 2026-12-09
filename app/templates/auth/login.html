@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ t('auth.login') }} · {{ t('app.name') }}{% endblock %}
+{% block auth %}
+<section class="auth-card card">
+  <img src="/static/images/logo-dark.svg" alt="{{ t('app.name') }}" width="150" height="36" class="auth-logo">
+  <p class="muted">{{ t('app.tagline') }}</p>
+  <h1>{{ t('auth.login_title') }}</h1>
+  <form id="login-form" class="form" novalidate>
+    <label>{{ t('auth.email') }}<input type="email" name="email" required autocomplete="email" maxlength="255"></label>
+    <label>{{ t('auth.password') }}<input type="password" name="password" required autocomplete="current-password" maxlength="128"></label>
+    <p class="form-error" data-error hidden></p>
+    <button class="btn btn-primary btn-block" type="submit">{{ t('auth.login') }}</button>
+  </form>
+  <p class="muted center">{{ t('auth.no_account') }} <a href="/register">{{ t('auth.register') }}</a></p>
+  <p class="center lang-inline"><a href="/lang/en?next=/login">English</a> · <a href="/lang/ar?next=/login">العربية</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">{{ t('company.profile_title') }}</h1>
+<section class="card">
+  <form id="profile-form" class="form grid-2" novalidate>
+    <label>{{ t('company.p.name') }}<input name="name" required minlength="2" maxlength="160"></label>
+    <label>{{ t('company.p.country') }}<input name="country" maxlength="80"></label>
+    <label class="span-2">{{ t('company.p.description') }}<textarea name="description" rows="3" maxlength="4000"></textarea></label>
+    <label>{{ t('company.p.website') }}<input name="website" type="url" maxlength="255" placeholder="https://"></label>
+    <label>{{ t('company.p.industries') }}<input name="industries" data-list><small class="muted">{{ t('common.comma_hint') }}</small></label>
+    <label>{{ t('company.p.technologies') }}<input name="technologies" data-list><small class="muted">{{ t('common.comma_hint') }}</small></label>
+    <label>{{ t('company.p.capabilities') }}<input name="capabilities" data-list><small class="muted">{{ t('common.comma_hint') }}</small></label>
+    <label class="check span-2"><input type="checkbox" name="available_for_matching"> {{ t('company.p.available') }}</label>
+    <p class="form-error span-2" data-error hidden></p>
+    <div class="form-actions span-2"><button class="btn btn-primary" type="submit">{{ t('common.save') }}</button></div>
+  </form>
+</section>
+{% endblock %}
